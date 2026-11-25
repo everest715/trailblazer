@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
@@ -230,27 +229,24 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        var keyboard = Keyboard.current;
-        if (keyboard == null) return;
-
         if (isEndGame)
         {
-            if (keyboard.escapeKey.wasPressedThisFrame)
+            if (Input.GetKeyDown(KeyCode.Escape))
             {
                 StartCoroutine(GameOverSequence(0.1f));
                 enabled = false;
             }
         }
 
-        if (keyboard.digit1Key.wasPressedThisFrame)
+        if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             Application.targetFrameRate = 10;
         }
-        if (keyboard.digit2Key.wasPressedThisFrame)
+        if (Input.GetKeyDown(KeyCode.Alpha2))
         {
             Application.targetFrameRate = 25;
         }
-        if (keyboard.digit3Key.wasPressedThisFrame)
+        if (Input.GetKeyDown(KeyCode.Alpha3))
         {
             Application.targetFrameRate = 60;
         }

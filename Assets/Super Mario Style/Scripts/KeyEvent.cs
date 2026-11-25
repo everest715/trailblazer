@@ -14,7 +14,7 @@ public class KeyEvent : MonoBehaviour
         if (GameManager.instance.isEndGame)
             return;
 
-        if (MarioInput.GetKeyDown(key) || MarioInput.GetKeyDown(keyAlternative))
+        if (Input.GetKeyDown(key) || Input.GetKeyDown(keyAlternative))
         {
             Pressed();
         }

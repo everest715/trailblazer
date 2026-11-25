@@ -44,7 +44,7 @@ public class InputManager : MonoBehaviour
 
             foreach (var k in instance.jumpKeys)
             {
-                if (MarioInput.GetKeyDown(k))
+                if (Input.GetKeyDown(k))
                 {
                     pressed = true;
                 }
@@ -61,7 +61,7 @@ public class InputManager : MonoBehaviour
 
             foreach (var k in instance.jumpKeys)
             {
-                if (MarioInput.GetKey(k))
+                if (Input.GetKey(k))
                 {
                     pressed = true;
                 }
@@ -78,7 +78,7 @@ public class InputManager : MonoBehaviour
 
             foreach (var k in instance.runKeys)
             {
-                if (MarioInput.GetKey(k))
+                if (Input.GetKey(k))
                 {
                     pressed = true;
                 }
@@ -95,7 +95,7 @@ public class InputManager : MonoBehaviour
 
             foreach (var k in instance.attackKeys)
             {
-                if (MarioInput.GetKeyDown(k))
+                if (Input.GetKeyDown(k))
                 {
                     pressed = true;
                 }
@@ -114,7 +114,7 @@ public class InputManager : MonoBehaviour
 
             foreach (var k in instance.rightKeys)
             {
-                if (MarioInput.GetKey(k))
+                if (Input.GetKey(k))
                 {
                     pressed = true;
                 }
@@ -128,7 +128,7 @@ public class InputManager : MonoBehaviour
             pressed = false;
             foreach (var k in instance.leftKeys)
             {
-                if (MarioInput.GetKey(k))
+                if (Input.GetKey(k))
                 {
                     pressed = true;
                 }
@@ -141,7 +141,7 @@ public class InputManager : MonoBehaviour
 
             if (instance.XInputName.Trim() != "")
             {
-                return Mathf.Clamp(axisValue + MarioInput.GetAxis(instance.XInputName), -1, 1);
+                return Mathf.Clamp(axisValue + Input.GetAxis(instance.XInputName), -1, 1);
             }
             else
             {
@@ -161,7 +161,7 @@ public class InputManager : MonoBehaviour
 
             foreach (var k in instance.upKeys)
             {
-                if (MarioInput.GetKey(k))
+                if (Input.GetKey(k))
                 {
                     pressed = true;
                 }
@@ -175,7 +175,7 @@ public class InputManager : MonoBehaviour
             pressed = false;
             foreach (var k in instance.downKeys)
             {
-                if (MarioInput.GetKey(k))
+                if (Input.GetKey(k))
                 {
                     pressed = true;
                 }
@@ -188,7 +188,7 @@ public class InputManager : MonoBehaviour
 
             if (instance.YInputName.Trim() != "")
             {
-                return Mathf.Clamp(axisValue + MarioInput.GetAxis(instance.YInputName), -1, 1);
+                return Mathf.Clamp(axisValue + Input.GetAxis(instance.YInputName), -1, 1);
             }
             else
             {

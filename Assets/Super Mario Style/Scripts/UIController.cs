@@ -121,7 +121,7 @@ public class UIController : MonoBehaviour
     {
         if (!gameStarted)
         {
-            if (MarioInput.AnyKeyDown)
+            if (Input.anyKeyDown)
             {
                 onStartGame.Invoke();
                 enabled = false;
