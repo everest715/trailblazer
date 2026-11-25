@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1725569, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
+      propertyPath: detectionLayerMask.m_Bits
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1725572, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
       propertyPath: m_UseGravity
       value: 0

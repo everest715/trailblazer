@@ -196,6 +196,68 @@ PrefabInstance:
     - {fileID: 6614979570975273240, guid: 80b97c2446ab11c47bb11dadfec9e707, type: 3}
     - {fileID: 2121494059246879478, guid: 80b97c2446ab11c47bb11dadfec9e707, type: 3}
     - {fileID: 8381703218269534409, guid: 80b97c2446ab11c47bb11dadfec9e707, type: 3}
+    - {fileID: 224250464537186261, guid: 80b97c2446ab11c47bb11dadfec9e707, type: 3}
+    - {fileID: 7379365770413922903, guid: 80b97c2446ab11c47bb11dadfec9e707, type: 3}
+    - {fileID: 3530167107218015583, guid: 80b97c2446ab11c47bb11dadfec9e707, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2630111903718000425, guid: 80b97c2446ab11c47bb11dadfec9e707, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8247637774295575199}
+    - targetCorrespondingSourceObject: {fileID: 2630111903718000425, guid: 80b97c2446ab11c47bb11dadfec9e707, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2318083757109857828}
   m_SourcePrefab: {fileID: 100100000, guid: 80b97c2446ab11c47bb11dadfec9e707, type: 3}
+--- !u!1 &6433461202295149573 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2630111903718000425, guid: 80b97c2446ab11c47bb11dadfec9e707, type: 3}
+  m_PrefabInstance: {fileID: 9063553863351276332}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &8247637774295575199
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6433461202295149573}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2318083757109857828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6433461202295149573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82b21fe9c59343af9952995609172958, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effectPrefab: {fileID: 4416348312410037272, guid: 09ffe3e82796cd94da18d97faa85179c, type: 3}
+  lifetime: 2
+  effectScale: 0.1
+  particleSpeedMultiplier: 3
+  particleLifetimeMultiplier: 0.5
+  triggerOnce: 0
+  destroyOnHit: 0
+  effectSound: {fileID: 8300000, guid: ee5dadf68dc35964bbf8746031ef012a, type: 3}
+  coinPrefab: {fileID: 0}
+  dropChance: 0
+  coinDropDistance: 0.4
+  coinDropHeight: 0.3
+  coinDropDuration: 0.5
+  autoCoinDropDuration: 1
+  coinDropGravity: 9.81
