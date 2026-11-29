@@ -1,0 +1,17 @@
+{
+    "name": "RoomKarting.Pico.Scene",
+    "rootNamespace": "",
+    "references": [
+        "ByteDance.PICO.XR",
+        "RoomKarting.Pico"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

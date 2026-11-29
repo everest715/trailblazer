@@ -1,0 +1,25 @@
+{
+    "name": "RoomKarting.Pico.PlayModeTests",
+    "rootNamespace": "",
+    "references": [
+        "ByteDance.PICO.XR",
+        "Unity.TextMeshPro",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "RoomKarting.Pico",
+        "RoomKarting.Pico.Scene"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
