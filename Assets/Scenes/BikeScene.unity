@@ -319,6 +319,9 @@ PrefabInstance:
     - target: {fileID: 2796290304830671051, guid: ecd3be46bf50a4baf93476aa1dd24073, type: 3}
       propertyPath: m_TagString
       value: Gate3
+    - target: {fileID: 4572971211421011699, guid: ecd3be46bf50a4baf93476aa1dd24073, type: 3}
+      propertyPath: m_TagString
+      value: Gate3
       objectReference: {fileID: 0}
     - target: {fileID: 4572971211421011699, guid: ecd3be46bf50a4baf93476aa1dd24073, type: 3}
       propertyPath: m_Name
@@ -598,6 +601,9 @@ PrefabInstance:
     m_TransformParent: {fileID: 387080057}
     m_Modifications:
     - target: {fileID: 2796290304830671051, guid: ecd3be46bf50a4baf93476aa1dd24073, type: 3}
+      propertyPath: m_TagString
+      value: Gate4
+    - target: {fileID: 4572971211421011699, guid: ecd3be46bf50a4baf93476aa1dd24073, type: 3}
       propertyPath: m_TagString
       value: Gate4
       objectReference: {fileID: 0}
@@ -2119,6 +2125,9 @@ PrefabInstance:
     m_TransformParent: {fileID: 387080057}
     m_Modifications:
     - target: {fileID: 2796290304830671051, guid: ecd3be46bf50a4baf93476aa1dd24073, type: 3}
+      propertyPath: m_TagString
+      value: Gate2
+    - target: {fileID: 4572971211421011699, guid: ecd3be46bf50a4baf93476aa1dd24073, type: 3}
       propertyPath: m_TagString
       value: Gate2
       objectReference: {fileID: 0}
@@ -4081,7 +4090,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4572971211421011699, guid: 57f116a8ba869427c8a7c26f68ed1e95, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Gate
       objectReference: {fileID: 0}
     - target: {fileID: 7072457803760952743, guid: 57f116a8ba869427c8a7c26f68ed1e95, type: 3}
       propertyPath: m_LocalScale.x
