@@ -16,6 +16,7 @@ EditorBuildSettings:
     guid: 07e3686372a704147b219707ee3c6f62
   m_configObjects:
     UnityEditor.XR.VisionOS.VisionOSSettings: {fileID: 11400000, guid: 2b7d1d41dd4764bacba8b9e76309a366, type: 2}
+    com.unity.adaptivePerformance.basic.provider_settings: {fileID: 11400000, guid: 0f2c8ec58e3818447847a1014a455c14, type: 2}
     com.unity.adaptiveperformance.google.android.provider_settings: {fileID: 11400000, guid: c971dcdbc6c8f4e81adc9c50abe58cad, type: 2}
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: bc374cf31ee4345c987e731cf166809a, type: 2}
     com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: cc39fd0ac885b4ec4bcab3bdef7f3f96, type: 2}
