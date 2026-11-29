@@ -29,7 +29,7 @@ public class WaterInteraction : MonoBehaviour
     {
         if (other.CompareTag("Water"))
         {            
-            // Activa el sistema de partículas cuando el jugador entra en el agua por primera vez.
+            // Activa el sistema de partï¿½culas cuando el jugador entra en el agua por primera vez.
             if (!isInsideWater)
             {
                 EmitParticles(2);
@@ -52,7 +52,7 @@ public class WaterInteraction : MonoBehaviour
     {
         if (other.CompareTag("Water"))
         {
-            // Activa el sistema de partículas cuando el jugador entra en el agua por primera vez.
+            // Activa el sistema de partï¿½culas cuando el jugador entra en el agua por primera vez.
 
             isInsideWater = true;
 
@@ -99,28 +99,28 @@ public class WaterInteraction : MonoBehaviour
 
         Shader.SetGlobalVector("_Player", transform.position);
 
-        // Obtiene la dirección de movimiento del jugador.
-        Vector3 moveDirection = new Vector3(-playerRigidbody.velocity.x, 0f, -playerRigidbody.velocity.z);
+        // Obtiene la direcciï¿½n de movimiento del jugador.
+        Vector3 moveDirection = new Vector3(-playerRigidbody.linearVelocity.x, 0f, -playerRigidbody.linearVelocity.z);
 
         foreach (var p in waterParticles)
         {
-            // Aplica la dirección de movimiento al módulo "Velocity over Lifetime".
+            // Aplica la direcciï¿½n de movimiento al mï¿½dulo "Velocity over Lifetime".
             var velocityOverLifetime = p.velocityOverLifetime;
             velocityOverLifetime.x = moveDirection.x;
             velocityOverLifetime.z = moveDirection.z;
         }
 
-        // Comprueba si el jugador se está moviendo.
+        // Comprueba si el jugador se estï¿½ moviendo.
         bool isMoving = moveDirection.magnitude > 0.01f;
 
-        // Si el jugador se está moviendo, emite 10 partículas.
+        // Si el jugador se estï¿½ moviendo, emite 10 partï¿½culas.
         if (isMoving)
         {
             EmitParticles(10);
         }
         else
         {
-            if (Mathf.Abs(playerRigidbody.velocity.y) > 0.0001f)
+            if (Mathf.Abs(playerRigidbody.linearVelocity.y) > 0.0001f)
                 EmitParticles(2);
             else
                 EmitParticles(0);
@@ -132,7 +132,7 @@ public class WaterInteraction : MonoBehaviour
     {
         foreach (var p in waterParticles)
         {
-            // Ajusta la cantidad de partículas a emitir.
+            // Ajusta la cantidad de partï¿½culas a emitir.
             var emissionModule = p.emission;
             emissionModule.rateOverTime = count;
         }

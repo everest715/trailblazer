@@ -221,7 +221,7 @@ public class EnemyController : MonoBehaviour
                     if (Time.time - lastShootTime > shootInterval)
                     {
 
-                        rb.velocity = Vector3.zero;
+                        rb.linearVelocity = Vector3.zero;
 
                         StartCoroutine(DamageDelay());
 
@@ -265,7 +265,7 @@ public class EnemyController : MonoBehaviour
             {
                 Vector3 dir = transform.forward;
                 dir.y = 0;
-                rb.velocity = (Vector3.down * 9) +  dir * speed;
+                rb.linearVelocity = (Vector3.down * 9) +  dir * speed;
             }
             else
             {

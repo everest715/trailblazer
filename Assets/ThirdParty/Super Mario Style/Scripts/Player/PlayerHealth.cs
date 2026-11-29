@@ -48,7 +48,7 @@ public class PlayerHealth : MonoBehaviour
             isDead = true;
             controller.StopAllCoroutines();
             controller.enabled = false;
-            GetComponent<Rigidbody>().velocity = Vector3.zero;
+            GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
             controller.anim.SetTrigger("Dead");
 
             GameManager.instance.Death(1);

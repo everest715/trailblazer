@@ -95,7 +95,7 @@ public class PlayerController : MonoBehaviour
             runSound.volume = 0;
 
         if (rb)
-            rb.velocity = Vector3.zero;
+            rb.linearVelocity = Vector3.zero;
 
         anim.SetBool("Move", false);
     }
@@ -263,12 +263,12 @@ public class PlayerController : MonoBehaviour
         if (isGrounded)
         {
             //Move:
-            rb.AddForce(moveDirection - rb.velocity);
+            rb.AddForce(moveDirection - rb.linearVelocity);
 
             if (Mathf.Abs(horizontalInput) < 0.01f && Mathf.Abs(verticalInput) < 0.01f)
             {
-                float y = rb.velocity.y;
-                rb.velocity = Vector3.MoveTowards(rb.velocity, new Vector3(0, y, 0), Time.fixedDeltaTime * 2); 
+                float y = rb.linearVelocity.y;
+                rb.linearVelocity = Vector3.MoveTowards(rb.linearVelocity, new Vector3(0, y, 0), Time.fixedDeltaTime * 2); 
             }
 
             if (isInsideWater)
@@ -292,7 +292,7 @@ public class PlayerController : MonoBehaviour
         else
         {
             //Air move:
-            rb.AddForce(new Vector3(moveDirection.x * airControl, moveDirection.y, moveDirection.z * airControl) - rb.velocity);
+            rb.AddForce(new Vector3(moveDirection.x * airControl, moveDirection.y, moveDirection.z * airControl) - rb.linearVelocity);
 
             if (moveEffect)
             {
