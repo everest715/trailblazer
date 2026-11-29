@@ -1,70 +1,25 @@
-# Trailblazer
+# RoomKarting
 
-### An Interactive Mixed Reality Cycling Experience
+### 混合现实桌面小车交互体验
 
-https://github.com/user-attachments/assets/be3d7d73-94d8-47ef-af68-68419d090d60
+RoomKarting 将真实或虚拟桌面变成微型混合现实游乐空间。玩家使用 PICO 头显和 Motion Tracker 操作小车在桌面上移动，与金币、道具、砖块、敌人和障碍物进行交互，同时仍能看见周围的真实环境。
 
-## Aim of the game
-- Collect coins and power ups to increase your score.
-- Avoid the trail drawn by your traced path.
-- Collide with your trail and lose 20 points.
+## 游戏玩法
 
-## Current PICO version
+1. 选择合适的真实桌面作为游戏区域，或使用虚拟桌面。
+2. 开始限时挑战，控制小车进入游戏区域。
+3. 操作小车在微型场景中移动，探索桌面并触发各种交互。
+4. 收集金币和道具，同时避开炸弹和敌人。
+5. 在时间结束前尽可能获得高分，随后再次挑战。
 
-The project targets **PICO OS 6** using **PICO XR**. Quest 3 is no longer a supported target.
+## 功能特点
 
-Current status:
-- PICO XR camera, controller tracking and video passthrough are configured.
-- The headset is a free-moving MR observer. `TrackedCar` is the only player collider and is driven by a PICO Motion Tracker.
-- Coins and power ups prefer PICO Scene Capture floor anchors and fall back to configurable fixed safe areas when room data is unavailable.
-- Car collisions keep the existing game interactions and create a local effect.
-- Device verification has been skipped for now; PICO OS 6 behavior is not yet confirmed on hardware.
+- **动捕小车控制**：通过 Motion Tracker 引导小车移动，在混合现实画面中与道具和障碍物互动。
+- **自适应桌面场景**：游戏区域可以适配真实桌面，也可以使用虚拟桌面；围栏和树木让微型场景更加生动。
+- **金币与道具**：收集奖励可以增加分数、延长时间或激活分数倍率，同时需要避开炸弹等危险。
+- **丰富的桌面交互**：撞击砖块可以触发效果并掉落沿抛物线飞行、在桌边反弹的金币；桌面敌人会四处游走，并在玩家靠近时逃离。
+- **可重复的挑战体验**：倒计时和分数倍率构成完整的街机式挑战，并配有粒子、音效、颜色变化和暗角反馈。
 
-## Requirements
-- Unity **2022.3.62f3** with Android Build Support, Android SDK/NDK and OpenJDK.
-- **PICO Unity SDK 6.1.1**.
-- Android target: IL2CPP, ARM64, minimum SDK 32.
+## 核心体验
 
-PICO SDK source:
-```text
-https://github.com/Pico-Developer/PICO-Unity-SDK.git?path=/XR#main
-```
-
-## Open and build
-1. Clone and open the project in Unity 2022.3.62f3.
-2. Open `Assets/Scenes/BikeScene.unity`.
-3. Open `PICO > Portal`, select **PICO XR**, and check **Project Validation**.
-4. Select `File > Build Settings > Android`.
-5. Ensure `BikeScene` is the only enabled scene, then build the APK.
-
-The current development build output is:
-```text
-Build/PICO/Trailblazer.apk
-```
-
-Install with ADB when a PICO device is connected:
-```bash
-adb install -r Build/PICO/Trailblazer.apk
-```
-
-## Observer and tracked car
-
-The headset only renders the MR scene and does not drive the player, trail or gates. `MotionTrackerDriver` moves `TrackedCar` using valid poses from `PicoMotionTrackerPoseSource`; invalid poses leave the car stationary.
-
-Before using the car:
-
-1. Enable **Body Tracking** in `PXR_Manager` (already enabled in project settings).
-2. Pair one PICO Motion Tracker in the PICO tracker app and use motion tracking mode.
-3. Keep the tracker within about one meter and visible to the headset.
-4. Adjust `MotionTrackerDriver.positionOffset` and `rotationOffset` for the tracker's mounting orientation.
-
-The original Quest `FollowCamera` behavior has been removed. `DrawTrail.player` now references `TrackedCar`.
-
-Input is configured as **Hands Only**: the APK manifest has no `controller` requirement. On Swan, also enable **Settings > Lab > Hand Tracking** and use **Hands and controllers auto-switch**. The two controller objects in `BikeScene` are disabled.
-
-## Spawn areas
-`SpawnPowerUps` and `SpawnCoinsAtStart` use `PicoSceneSpawnPositions` with `PicoSceneCaptureFloorAreaProvider`. If Scene Capture cannot provide a floor, `PicoSpawnPositions` is used as the fallback. Adjust the fallback component's `spawnBounds` in the Inspector so generated objects stay inside the intended safe play area and outside the player's starting position.
-
-The current miniature layout uses a **1.5m x 1.5m** play area centered **1.5m ahead of the initial headset position**. The car is configured as **15cm long**, while gates, pickups, collision effects and trail width use **25%** scale. `playAreaBounds` filters both Scene Capture and fallback candidates.
-
-Do not use the old Quest boundary-disabling workaround. PICO safety, passthrough and room-calibration behavior must follow the PICO XR documentation.
+RoomKarting 将直观的小车控制与紧凑的桌面街机交互结合在一起。微型场景便于玩家观察和理解，混合现实则将游戏内容融入周围环境。玩家可以探索桌面、收集奖励、触发物体交互、躲避敌人，并在限定时间内争取更高分数。
