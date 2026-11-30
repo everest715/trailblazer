@@ -10,7 +10,7 @@ public class CoinEffectParticleTextureTests
     public void EffectTexture_HasAlphaForPicoPassthrough(string textureName)
     {
         var material = AssetDatabase.LoadAssetAtPath<Material>(
-            $"Assets/Super Mario Style/Textures/Particles/{textureName}.mat");
+            $"Assets/ThirdParty/Super Mario Style/Textures/Particles/{textureName}.mat");
         Assert.NotNull(material);
 
         var texture = material.GetTexture("_BaseMap");

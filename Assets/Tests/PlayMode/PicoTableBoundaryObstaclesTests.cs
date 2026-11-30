@@ -244,9 +244,9 @@ public class PicoTableBoundaryObstaclesTests
     [Test]
     public void Rebuild_RealAssetPrefabs_GeneratesAllAndKeepsRequiredGeometryInside()
     {
-        _generator.fencePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Super Mario Style/Prefabs/MFence.prefab");
-        _generator.treePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Super Mario Style/Prefabs/MTree.prefab");
-        _generator.tree2Prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Super Mario Style/Prefabs/MTree2.prefab");
+        _generator.fencePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ThirdParty/Super Mario Style/Prefabs/MFence.prefab");
+        _generator.treePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ThirdParty/Super Mario Style/Prefabs/MTree.prefab");
+        _generator.tree2Prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ThirdParty/Super Mario Style/Prefabs/MTree2.prefab");
         var area = Rectangle(Quaternion.Euler(0f, 37f, 0f), new Vector3(3f, 0.75f, -2f));
 
         _generator.Rebuild(area);
