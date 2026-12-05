@@ -1,0 +1,16 @@
+# MMagnet Coin materials
+newmtl MagnetBody
+Kd 0.858 0.129 0.114
+Ka 0 0 0
+Ks 0.2 0.2 0.2
+Ns 8
+d 1
+illum 2
+
+newmtl MagnetTip
+Kd 0.925 0.925 0.949
+Ka 0 0 0
+Ks 0.2 0.2 0.2
+Ns 8
+d 1
+illum 2

@@ -194,12 +194,16 @@ public class MagnetPowerUpPrefabTests
         Assert.IsNotNull(prefab, $"Missing prefab: {PrefabPath}");
 
         var renderers = prefab.GetComponentsInChildren<MeshRenderer>(true);
-        Assert.GreaterOrEqual(renderers.Length, 5, "magnet model lost pieces (arch, 2 legs, 2 tips)");
+        Assert.AreEqual(1, renderers.Length, "magnet model should be a single mesh with two submeshes");
+        Assert.AreEqual(2, renderers[0].sharedMaterials.Length, "body + pole tips");
+        Assert.IsNotNull(renderers[0].sharedMaterials[0], "body material missing");
+        Assert.IsNotNull(renderers[0].sharedMaterials[1], "pole tip material missing");
 
-        foreach (var renderer in renderers)
-        {
-            Assert.IsNotNull(renderer.sharedMaterial, $"no material on {renderer.name}");
-        }
+        var filter = prefab.GetComponentInChildren<MeshFilter>(true);
+        Assert.IsNotNull(filter, "MeshFilter missing");
+        Assert.IsNotNull(filter.sharedMesh, "magnet mesh did not import");
+        Assert.Greater(filter.sharedMesh.vertexCount, 100, "magnet mesh looks like a placeholder");
+        Assert.AreEqual(2, filter.sharedMesh.subMeshCount);
 
         Assert.IsNotNull(prefab.GetComponent<Collider>(), "pickup collider missing");
     }
