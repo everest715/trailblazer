@@ -186,5 +186,22 @@ public class MagnetPowerUpPrefabTests
         Assert.IsNotNull(effect.effectSound, "magnet pickup needs its own sound");
         Assert.AreEqual(0f, effect.dropChance, 0.001f);
     }
+
+    [Test]
+    public void Prefab_HasMagnetModelPieces()
+    {
+        var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+        Assert.IsNotNull(prefab, $"Missing prefab: {PrefabPath}");
+
+        var renderers = prefab.GetComponentsInChildren<MeshRenderer>(true);
+        Assert.GreaterOrEqual(renderers.Length, 5, "magnet model lost pieces (arch, 2 legs, 2 tips)");
+
+        foreach (var renderer in renderers)
+        {
+            Assert.IsNotNull(renderer.sharedMaterial, $"no material on {renderer.name}");
+        }
+
+        Assert.IsNotNull(prefab.GetComponent<Collider>(), "pickup collider missing");
+    }
 }
 #endif
