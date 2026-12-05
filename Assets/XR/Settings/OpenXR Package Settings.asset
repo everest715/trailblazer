@@ -299,7 +299,9 @@ MonoBehaviour:
   openxrExtensionStrings: XR_META_vulkan_swapchain_create_info
   company: Meta
   priority: 0
+  targetOpenXRApiVersion: 
   required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &-5949670356365859479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -485,7 +487,9 @@ MonoBehaviour:
   openxrExtensionStrings: 'XR_FB_foveation XR_FB_foveation_configuration XR_FB_foveation_vulkan '
   company: Meta
   priority: 0
+  targetOpenXRApiVersion: 
   required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &-2862186140373049625
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -591,7 +595,9 @@ MonoBehaviour:
   openxrExtensionStrings: XR_META_vulkan_swapchain_create_info
   company: Meta
   priority: 0
+  targetOpenXRApiVersion: 
   required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &-912427152091589161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -636,7 +642,9 @@ MonoBehaviour:
     XR_META_automatic_layer_filter XR_EXT_future '
   company: Meta
   priority: 0
+  targetOpenXRApiVersion: 
   required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &-758660358989777918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -897,7 +905,9 @@ MonoBehaviour:
   openxrExtensionStrings: XR_FB_space_warp
   company: Meta
   priority: 0
+  targetOpenXRApiVersion: 
   required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &760685422119287303
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -942,7 +952,9 @@ MonoBehaviour:
     XR_META_automatic_layer_filter XR_EXT_future '
   company: Meta
   priority: 0
+  targetOpenXRApiVersion: 
   required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &1030572702472812758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -964,7 +976,9 @@ MonoBehaviour:
     XR_META_vulkan_swapchain_create_info
   company: Meta
   priority: 0
+  targetOpenXRApiVersion: 
   required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &1034696799835839539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1126,7 +1140,9 @@ MonoBehaviour:
     XR_META_vulkan_swapchain_create_info
   company: Meta
   priority: 0
+  targetOpenXRApiVersion: 
   required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &3732487603061720631
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1304,7 +1320,9 @@ MonoBehaviour:
   openxrExtensionStrings: 'XR_FB_foveation XR_FB_foveation_configuration XR_FB_foveation_vulkan '
   company: Meta
   priority: 0
+  targetOpenXRApiVersion: 
   required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &5122828685355440991
 MonoBehaviour:
   m_ObjectHideFlags: 0
