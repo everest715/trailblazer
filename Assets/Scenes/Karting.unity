@@ -2822,8 +2822,8 @@ MonoBehaviour:
   magnetReferenceTableSize: 1.5
   magnetFlightDuration: 0.45
   magnetArcHeight: 0.25
-  magnetActiveEffect: {fileID: 6716933543107358056, guid: 8a334e7c388e77347a1dddd727ef3446, type: 3}
-  magnetEffectScale: 0.06
+  magnetActiveEffect: {fileID: 2672608010270623628, guid: 82ab8168bdb26c04aa938764dca81518, type: 3}
+  magnetEffectScale: 0.3
   magnetSound: {fileID: 8300000, guid: 71f8bc1ca0da14b5bbfcab9de2e83c6d, type: 3}
   gameScripts: {fileID: 599993779}
   scoreText: {fileID: 2081107766}
