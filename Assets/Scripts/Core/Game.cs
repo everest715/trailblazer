@@ -29,6 +29,7 @@ public class Game : MonoBehaviour
     public float magnetFlightDuration = 0.45f;
     public float magnetArcHeight = 0.25f;
     public GameObject magnetActiveEffect;
+    public float magnetEffectScale = 0.06f;
     public AudioClip magnetSound;
 
     public GameObject gameScripts;
@@ -99,6 +100,7 @@ public class Game : MonoBehaviour
         _coinMagnet.flightDuration = magnetFlightDuration;
         _coinMagnet.arcHeight = magnetArcHeight;
         _coinMagnet.activeEffectPrefab = magnetActiveEffect;
+        _coinMagnet.activeEffectScale = magnetEffectScale;
         _coinMagnet.CoinArrived += OnCoinArrived;
     }
 

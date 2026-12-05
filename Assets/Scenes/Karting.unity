@@ -2826,6 +2826,9 @@ MonoBehaviour:
   startSound2: {fileID: 8300000, guid: 6e08a86c2740949539dc5d2f6494ed10, type: 3}
   multEndSound: {fileID: 8300000, guid: 2e892c98b7af54f679f22a06124530f0, type: 3}
   errorSound: {fileID: 8300000, guid: b318195f1a92345cfabbc265a76932d4, type: 3}
+  magnetActiveEffect: {fileID: 6716933543107358056, guid: 8a334e7c388e77347a1dddd727ef3446, type: 3}
+  magnetEffectScale: 0.06
+  magnetSound: {fileID: 8300000, guid: 71f8bc1ca0da14b5bbfcab9de2e83c6d, type: 3}
   gate1: {fileID: 8044166001350681481}
   gate2: {fileID: 1433244240}
   gate3: {fileID: 1902750343}

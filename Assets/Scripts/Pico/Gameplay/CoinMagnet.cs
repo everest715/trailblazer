@@ -14,6 +14,7 @@ public class CoinMagnet : MonoBehaviour
     public float flightDuration = 0.45f;
     public float arcHeight = 0.25f;
     public GameObject activeEffectPrefab;
+    public float activeEffectScale = 0.06f;
 
     private readonly List<GameObject> _coinBuffer = new List<GameObject>();
     private Transform _target;
@@ -184,6 +185,8 @@ public class CoinMagnet : MonoBehaviour
             _effectInstance = Instantiate(activeEffectPrefab, AttractTarget);
             _effectInstance.transform.localPosition = Vector3.zero;
             _effectInstance.transform.localRotation = Quaternion.identity;
+            _effectInstance.transform.localScale =
+                Vector3.one * Mathf.Max(0.0001f, activeEffectScale);
         }
 
         if (_effectInstance == null)
