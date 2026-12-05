@@ -40,6 +40,7 @@ TagManager:
   - StartingArea
   - Camera0
   - Bomb
+  - Magnet
   layers:
   - Default
   - TransparentFX

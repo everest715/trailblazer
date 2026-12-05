@@ -160,6 +160,7 @@ MonoBehaviour:
   - {fileID: 2672608010270623628, guid: 08caf95093d3bac408130bbaf2b0f619, type: 3}
   - {fileID: 2672608010270623628, guid: 08caf95093d3bac408130bbaf2b0f619, type: 3}
   - {fileID: 687826816407221881, guid: 41355da933f9f6849b822fa71cdd2734, type: 3}
+  - {fileID: 2672608010270623628, guid: e44358baca3d4622be3024db891ec37c, type: 3}
   spawnInterval: 2
   maxCount: 8
 --- !u!4 &31291500
