@@ -40,6 +40,9 @@ TagManager:
   - StartingArea
   - Camera0
   - Bomb
+  - Magnet
+  - CoinBrick
+  - GoldBrick
   layers:
   - Default
   - TransparentFX

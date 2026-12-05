@@ -22,7 +22,16 @@ public class Game : MonoBehaviour
     public float multTimer = 7.5f;
     public int trailDelta = 5;
     public float timeDelta = 7.5f;
-    
+
+    public float magnetDuration = 6f;
+    public float magnetRadius = 0.4f;
+    public float magnetReferenceTableSize = 1.5f;
+    public float magnetFlightDuration = 0.45f;
+    public float magnetArcHeight = 0.25f;
+    public GameObject magnetActiveEffect;
+    public float magnetEffectScale = 0.06f;
+    public AudioClip magnetSound;
+
     public GameObject gameScripts;
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI timerText;
@@ -73,7 +82,27 @@ public class Game : MonoBehaviour
     private readonly Color _timeBonusColor = new Color(0.2f, 0.4f, 0.9f);
     private readonly Color _multiplierColor = new Color(0.4f, 0.9f, 0.4f);
     private readonly Color _bombColor = new Color(0.9f, 0.1f, 0.1f);
+    private readonly Color _magnetColor = new Color(0.95f, 0.75f, 0.2f);
     private const float VignetteIntensity = 0.4f;
+
+    private CoinMagnet _coinMagnet;
+
+    private void Awake()
+    {
+        _coinMagnet = GetComponent<CoinMagnet>();
+        if (_coinMagnet == null)
+        {
+            _coinMagnet = gameObject.AddComponent<CoinMagnet>();
+        }
+
+        _coinMagnet.baseRadius = magnetRadius;
+        _coinMagnet.referenceTableSize = magnetReferenceTableSize;
+        _coinMagnet.flightDuration = magnetFlightDuration;
+        _coinMagnet.arcHeight = magnetArcHeight;
+        _coinMagnet.activeEffectPrefab = magnetActiveEffect;
+        _coinMagnet.activeEffectScale = magnetEffectScale;
+        _coinMagnet.CoinArrived += OnCoinArrived;
+    }
 
     private async void Start()
     {
@@ -149,6 +178,11 @@ public class Game : MonoBehaviour
     
     private void AlignGatesToArea(PicoFloorArea area)
     {
+        if (_coinMagnet != null)
+        {
+            _coinMagnet.SetTableArea(area);
+        }
+
         var gates = new[] { gate1, gate2, gate3, gate4 };
         if (area.Vertices == null || area.Vertices.Length < 3 ||
             gate1 == null || gate2 == null || gate3 == null || gate4 == null)
@@ -258,6 +292,22 @@ public class Game : MonoBehaviour
         {
             _surfaceProvider.AreasUpdated -= OnSurfaceAreasUpdated;
         }
+
+        if (_coinMagnet != null)
+        {
+            _coinMagnet.CoinArrived -= OnCoinArrived;
+        }
+    }
+
+    private void OnCoinArrived(GameObject coin)
+    {
+        if (coin == null)
+        {
+            return;
+        }
+
+        StartCoroutine(SetVignette(_coinColor));
+        UpdateScore(1);
     }
 
     private void StartGame()
@@ -303,7 +353,14 @@ public class Game : MonoBehaviour
             Destroy(other.gameObject);
             UpdateScore(1*_mult);
         } 
-        else if (other.CompareTag("3Coin"))
+        else if (other.CompareTag("CoinBrick"))
+        {
+            StartCoroutine(SetVignette(_coinColor));
+            
+            Destroy(other.gameObject);
+            UpdateScore(1*_mult);
+        } 
+        else if (other.CompareTag("GoldBrick"))
         {
             StartCoroutine(SetVignette(_3CoinColor));
             
@@ -328,6 +385,17 @@ public class Game : MonoBehaviour
         {
             Destroy(other.gameObject);
             StartCoroutine(Multiplier());
+        }
+        else if (other.CompareTag("Magnet"))
+        {
+            StartCoroutine(SetVignette(_magnetColor));
+
+            Destroy(other.gameObject);
+            if (magnetSound != null)
+            {
+                _audioSource.PlayOneShot(magnetSound);
+            }
+            _coinMagnet.Activate(magnetDuration, transform);
         }
         else if (other.CompareTag("Bomb"))
         {
@@ -393,6 +461,11 @@ public class Game : MonoBehaviour
             timerText.text = "" + timer;
             yield return new WaitForSeconds(1f);
         }
+        if (_coinMagnet != null)
+        {
+            _coinMagnet.Deactivate();
+        }
+
         gameScripts.SetActive(false);
         playAgainText.SetActive(true);
         startingArea.SetActive(true);

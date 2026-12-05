@@ -160,6 +160,7 @@ MonoBehaviour:
   - {fileID: 2672608010270623628, guid: 08caf95093d3bac408130bbaf2b0f619, type: 3}
   - {fileID: 2672608010270623628, guid: 08caf95093d3bac408130bbaf2b0f619, type: 3}
   - {fileID: 687826816407221881, guid: 41355da933f9f6849b822fa71cdd2734, type: 3}
+  - {fileID: 2672608010270623628, guid: e44358baca3d4622be3024db891ec37c, type: 3}
   spawnInterval: 2
   maxCount: 8
 --- !u!4 &31291500
@@ -2816,6 +2817,14 @@ MonoBehaviour:
   multTimer: 7.5
   trailDelta: 10
   timeDelta: 5
+  magnetDuration: 6
+  magnetRadius: 0.4
+  magnetReferenceTableSize: 1.5
+  magnetFlightDuration: 0.45
+  magnetArcHeight: 0.25
+  magnetActiveEffect: {fileID: 2672608010270623628, guid: 82ab8168bdb26c04aa938764dca81518, type: 3}
+  magnetEffectScale: 0.3
+  magnetSound: {fileID: 8300000, guid: 71f8bc1ca0da14b5bbfcab9de2e83c6d, type: 3}
   gameScripts: {fileID: 599993779}
   scoreText: {fileID: 2081107766}
   timerText: {fileID: 863418846}
@@ -6441,7 +6450,7 @@ MonoBehaviour:
   lipsyncTracking: 0
   lateLatching: 0
   latelatchingDebug: 0
-  bodyTracking: 1
+  bodyTracking: 0
   foveationLevel: -1
   adaptiveResolution: 0
   eyeFoveationLevel: -1
