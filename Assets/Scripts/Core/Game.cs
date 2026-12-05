@@ -306,9 +306,8 @@ public class Game : MonoBehaviour
             return;
         }
 
-        var isTriple = coin.CompareTag("3Coin");
-        StartCoroutine(SetVignette(isTriple ? _3CoinColor : _coinColor));
-        UpdateScore(isTriple ? 3 : 1);
+        StartCoroutine(SetVignette(_coinColor));
+        UpdateScore(1);
     }
 
     private void StartGame()
@@ -354,7 +353,14 @@ public class Game : MonoBehaviour
             Destroy(other.gameObject);
             UpdateScore(1*_mult);
         } 
-        else if (other.CompareTag("3Coin"))
+        else if (other.CompareTag("CoinBrick"))
+        {
+            StartCoroutine(SetVignette(_coinColor));
+            
+            Destroy(other.gameObject);
+            UpdateScore(1*_mult);
+        } 
+        else if (other.CompareTag("GoldBrick"))
         {
             StartCoroutine(SetVignette(_3CoinColor));
             

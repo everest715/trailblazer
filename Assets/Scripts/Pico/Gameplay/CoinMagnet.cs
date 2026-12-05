@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class CoinMagnet : MonoBehaviour
 {
-    private static readonly string[] CoinTags = { "Coin", "3Coin" };
+    // 只吸普通金币（掉落的/生成的）；砖块类 CoinBrick / GoldBrick 不参与吸附
+    private static readonly string[] CoinTags = { "Coin" };
 
     public float baseRadius = 0.4f;
     public float referenceTableSize = 1.5f;

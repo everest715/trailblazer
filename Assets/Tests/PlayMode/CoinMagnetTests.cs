@@ -103,6 +103,26 @@ public class CoinMagnetTests
     }
 
     [Test]
+    public void AttractNearbyCoins_IgnoresBricks()
+    {
+        var brick = CreatePickup("MagnetTestCoinBrick", "CoinBrick");
+        var goldBrick = CreatePickup("MagnetTestGoldBrick", "GoldBrick");
+        try
+        {
+            _magnet.Activate(1f, _car.transform);
+
+            Assert.AreEqual(1, _magnet.AttractNearbyCoins(), "only the real coin should be pulled");
+            Assert.IsNull(brick.GetComponent<CoinMagnetFlight>());
+            Assert.IsNull(goldBrick.GetComponent<CoinMagnetFlight>());
+        }
+        finally
+        {
+            Object.DestroyImmediate(brick);
+            Object.DestroyImmediate(goldBrick);
+        }
+    }
+
+    [Test]
     public void AttractNearbyCoins_IgnoresCoinsOutsideRadius()
     {
         _coin.transform.position = new Vector3(2f, 0f, 0f);
@@ -185,6 +205,27 @@ public class MagnetPowerUpPrefabTests
         Assert.IsNotNull(effect, $"Missing CollisionEffect: {PrefabPath}");
         Assert.IsNotNull(effect.effectSound, "magnet pickup needs its own sound");
         Assert.AreEqual(0f, effect.dropChance, 0.001f);
+    }
+
+    [TestCase("Assets/Prefabs/MBrick Coin.prefab", "CoinBrick")]
+    [TestCase("Assets/Prefabs/MCubeRound_Gold Coin.prefab", "GoldBrick")]
+    public void BrickPrefabs_UseBrickTagsInsteadOfCoinTags(string path, string expectedTag)
+    {
+        var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(path);
+
+        Assert.IsNotNull(prefab, $"Missing prefab: {path}");
+        Assert.AreEqual(expectedTag, prefab.tag,
+            "bricks must not carry the Coin tag, otherwise the magnet eats them");
+    }
+
+    [Test]
+    public void CoinPrefab_KeepsCoinTag()
+    {
+        const string path = "Assets/Prefabs/MCoin 1.prefab";
+        var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(path);
+
+        Assert.IsNotNull(prefab, $"Missing prefab: {path}");
+        Assert.AreEqual("Coin", prefab.tag, "the magnet needs real coins to keep the Coin tag");
     }
 
     [Test]
