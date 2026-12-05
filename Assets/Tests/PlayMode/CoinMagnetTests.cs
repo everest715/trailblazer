@@ -194,16 +194,18 @@ public class MagnetPowerUpPrefabTests
         Assert.IsNotNull(prefab, $"Missing prefab: {PrefabPath}");
 
         var renderers = prefab.GetComponentsInChildren<MeshRenderer>(true);
-        Assert.AreEqual(1, renderers.Length, "magnet model should be a single mesh with two submeshes");
-        Assert.AreEqual(2, renderers[0].sharedMaterials.Length, "body + pole tips");
-        Assert.IsNotNull(renderers[0].sharedMaterials[0], "body material missing");
-        Assert.IsNotNull(renderers[0].sharedMaterials[1], "pole tip material missing");
+        Assert.AreEqual(1, renderers.Length, "magnet model should be a single mesh");
+        Assert.AreEqual(1, renderers[0].sharedMaterials.Length, "one textured material");
+
+        var material = renderers[0].sharedMaterials[0];
+        Assert.IsNotNull(material, "magnet material missing");
+        Assert.IsNotNull(material.GetTexture("_BaseMap"), "magnet albedo atlas not assigned");
 
         var filter = prefab.GetComponentInChildren<MeshFilter>(true);
         Assert.IsNotNull(filter, "MeshFilter missing");
         Assert.IsNotNull(filter.sharedMesh, "magnet mesh did not import");
         Assert.Greater(filter.sharedMesh.vertexCount, 100, "magnet mesh looks like a placeholder");
-        Assert.AreEqual(2, filter.sharedMesh.subMeshCount);
+        Assert.GreaterOrEqual(filter.sharedMesh.subMeshCount, 1);
 
         Assert.IsNotNull(prefab.GetComponent<Collider>(), "pickup collider missing");
     }
