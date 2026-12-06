@@ -50,7 +50,7 @@ public static class PicoSignedBuild
             Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
-                scenes = new[] { "Assets/Scenes/BikeScene.unity" },
+                scenes = new[] { "Assets/Scenes/Karting.unity" },
                 locationPathName = outputPath,
                 target = BuildTarget.Android,
                 options = BuildOptions.None
