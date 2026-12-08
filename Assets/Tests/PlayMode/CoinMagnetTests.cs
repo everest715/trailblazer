@@ -20,7 +20,7 @@ public class CoinMagnetTests
         _magnet.referenceTableSize = 1.5f;
         _magnet.minRadiusScale = 0.5f;
         _magnet.maxRadiusScale = 3f;
-        _magnet.flightDuration = 0.2f;
+        _magnet.flightSpeed = 1f;
         _magnet.arcHeight = 0.2f;
         _magnet.scanInterval = 0.02f;
 
@@ -142,6 +142,33 @@ public class CoinMagnetTests
 
         Assert.AreEqual(0, _magnet.AttractNearbyCoins());
         Assert.IsNull(_bomb.GetComponent<CoinMagnetFlight>());
+    }
+
+    [UnityTest]
+    public IEnumerator AttractNearbyCoins_FartherCoinTakesLongerAtSameSpeed()
+    {
+        _coin.transform.position = new Vector3(0.1f, 0f, 0f);
+        var farCoin = CreatePickup("MagnetTestFarCoin", "Coin");
+        farCoin.transform.position = new Vector3(0.35f, 0f, 0f);
+        try
+        {
+            _magnet.Activate(1f, _car.transform);
+            Assert.AreEqual(2, _magnet.AttractNearbyCoins());
+            _magnet.Deactivate();
+
+            yield return new WaitForSeconds(0.2f);
+
+            Assert.IsTrue(_coin == null, "near coin should arrive after about 0.1 seconds");
+            Assert.IsFalse(farCoin == null, "far coin should still be flying");
+
+            yield return new WaitForSeconds(0.25f);
+
+            Assert.IsTrue(farCoin == null, "far coin should arrive after about 0.35 seconds");
+        }
+        finally
+        {
+            if (farCoin != null) Object.DestroyImmediate(farCoin);
+        }
     }
 
     [UnityTest]

@@ -2866,9 +2866,9 @@ MonoBehaviour:
   trailDelta: 10
   timeDelta: 5
   magnetDuration: 6
-  magnetRadius: 0.4
+  magnetRadius: 1.5
   magnetReferenceTableSize: 1.5
-  magnetFlightDuration: 0.45
+  magnetFlightSpeed: 1
   magnetArcHeight: 0.25
   magnetActiveEffect: {fileID: 2672608010270623628, guid: 82ab8168bdb26c04aa938764dca81518, type: 3}
   magnetEffectScale: 0.3

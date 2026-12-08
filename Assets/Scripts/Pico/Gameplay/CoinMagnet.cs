@@ -12,7 +12,7 @@ public class CoinMagnet : MonoBehaviour
     public float minRadiusScale = 0.5f;
     public float maxRadiusScale = 3f;
     public float scanInterval = 0.2f;
-    public float flightDuration = 0.45f;
+    public float flightSpeed = 1f;
     public float arcHeight = 0.25f;
     public GameObject activeEffectPrefab;
     public float activeEffectScale = 0.06f;
@@ -125,8 +125,10 @@ public class CoinMagnet : MonoBehaviour
                 continue;
             }
 
+            var distance = Vector3.Distance(coin.transform.position, center);
+            var duration = distance / Mathf.Max(0.01f, flightSpeed);
             var flight = coin.AddComponent<CoinMagnetFlight>();
-            flight.Launch(AttractTarget, flightDuration, arcHeight, OnFlightArrived);
+            flight.Launch(AttractTarget, duration, arcHeight, OnFlightArrived);
             attracted++;
         }
 

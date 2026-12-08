@@ -100,6 +100,54 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: d6437f830682481884c3d8f3fcd852a1, type: 2}
+    - target: {fileID: 3390759801194104223, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390759801194104223, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
+      propertyPath: InitialModule.startSpeed.scalar
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390759801194104223, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
+      propertyPath: InitialModule.startSpeed.minScalar
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390759801194104223, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390759801194104223, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390759801194104223, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
+      propertyPath: VelocityModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390759801194104223, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
+      propertyPath: VelocityModule.inWorldSpace
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390759801194104223, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
+      propertyPath: InitialModule.scalingMode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390759801194104223, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
+      propertyPath: VelocityModule.y.scalar
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390759801194104223, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390759801194104223, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
+      propertyPath: ShapeModule.radius.value
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390759801194104223, guid: 2cdf449d3829a6e469e142ec959e7e00, type: 3}
+      propertyPath: NoiseModule.enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

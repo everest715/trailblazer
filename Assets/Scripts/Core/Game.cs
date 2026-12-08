@@ -26,7 +26,7 @@ public class Game : MonoBehaviour
     public float magnetDuration = 6f;
     public float magnetRadius = 0.4f;
     public float magnetReferenceTableSize = 1.5f;
-    public float magnetFlightDuration = 0.45f;
+    public float magnetFlightSpeed = 1f;
     public float magnetArcHeight = 0.25f;
     public GameObject magnetActiveEffect;
     public float magnetEffectScale = 0.06f;
@@ -97,7 +97,7 @@ public class Game : MonoBehaviour
 
         _coinMagnet.baseRadius = magnetRadius;
         _coinMagnet.referenceTableSize = magnetReferenceTableSize;
-        _coinMagnet.flightDuration = magnetFlightDuration;
+        _coinMagnet.flightSpeed = magnetFlightSpeed;
         _coinMagnet.arcHeight = magnetArcHeight;
         _coinMagnet.activeEffectPrefab = magnetActiveEffect;
         _coinMagnet.activeEffectScale = magnetEffectScale;
