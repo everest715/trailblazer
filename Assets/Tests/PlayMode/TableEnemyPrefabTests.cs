@@ -70,6 +70,41 @@ public class TableEnemyPrefabTests
     }
 
     [Test]
+    public void BobouncingEnemyPrefab_BodyParticles_UseWorldSpaceUpwardVelocity()
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+        var body = prefab.GetComponentsInChildren<Transform>(true)
+            .Single(item => item.name == "Body");
+        var particleSystems = body.GetComponentsInChildren<ParticleSystem>(true);
+
+        Assert.IsNotEmpty(particleSystems);
+        foreach (var particleSystem in particleSystems)
+        {
+            var main = particleSystem.main;
+            var velocity = particleSystem.velocityOverLifetime;
+            Assert.AreEqual(ParticleSystemSimulationSpace.World, main.simulationSpace,
+                particleSystem.name);
+            Assert.AreEqual(ParticleSystemScalingMode.Shape, main.scalingMode,
+                particleSystem.name);
+            Assert.AreEqual(0f, main.startSpeed.constantMin, particleSystem.name);
+            Assert.AreEqual(0f, main.startSpeed.constantMax, particleSystem.name);
+            Assert.AreEqual(0.25f, main.startSize.constantMin, particleSystem.name);
+            Assert.AreEqual(1f, main.startSize.constantMax, particleSystem.name);
+            Assert.AreEqual(0f, main.gravityModifier.constant, particleSystem.name);
+            Assert.IsTrue(velocity.enabled, particleSystem.name);
+            Assert.AreEqual(ParticleSystemSimulationSpace.World, velocity.space,
+                particleSystem.name);
+            Assert.AreEqual(0f, velocity.x.constant, particleSystem.name);
+            Assert.GreaterOrEqual(velocity.y.constant, 0.6f, particleSystem.name);
+            Assert.AreEqual(0f, velocity.z.constant, particleSystem.name);
+            Assert.AreEqual(3f, particleSystem.emission.rateOverTime.constant,
+                particleSystem.name);
+            Assert.AreEqual(0.3f, particleSystem.shape.radius, particleSystem.name);
+            Assert.IsFalse(particleSystem.noise.enabled, particleSystem.name);
+        }
+    }
+
+    [Test]
     public void BobouncingEnemyPrefab_Renderers_DisableShaderWindDeformation()
     {
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
