@@ -132,7 +132,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   applyForce: 0
   force: 2
-  direction: {x: 0, y: 0, z: 0}
+  direction: {x: 0, y: 120, z: 0}
 --- !u!135 &7695117555900587173
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -110,32 +110,16 @@ public class Game : MonoBehaviour
         await AlignGatesToGround();
     }
 
-    private void AlignGatesToHeadset()
+    private static Quaternion GetTableAlignmentRotation(PicoFloorArea area, Quaternion fallback)
     {
-        if (gate1 == null || gate1.transform.parent == null || Camera.main == null)
-        {
-            return;
-        }
-
-        var headset = Camera.main.transform;
-        var forward = headset.forward;
+        var forward = area.SurfaceRotation * Vector3.forward;
         forward.y = 0f;
         if (forward.sqrMagnitude < 0.001f)
         {
-            return;
+            return fallback;
         }
 
-        forward.Normalize();
-        var gatesRoot = gate1.transform.parent;
-        var distance = new Vector2(gatesRoot.localPosition.x, gatesRoot.localPosition.z).magnitude;
-        if (distance < 0.01f)
-        {
-            distance = 1.5f;
-        }
-
-        var position = headset.position + forward * distance;
-        position.y = gatesRoot.position.y;
-        gatesRoot.SetPositionAndRotation(position, Quaternion.LookRotation(forward, Vector3.up));
+        return Quaternion.LookRotation(forward.normalized, Vector3.up);
     }
 
     private async System.Threading.Tasks.Task AlignGatesToGround()
@@ -207,6 +191,12 @@ public class Game : MonoBehaviour
             formation.Add(flag);
         }
 
+        var gatesRoot = gate1.transform.parent;
+        if (gatesRoot != null)
+        {
+            gatesRoot.rotation = GetTableAlignmentRotation(area, gatesRoot.rotation);
+        }
+
         var currentBounds = new Bounds(formation[0].transform.position, Vector3.zero);
         foreach (var item in formation)
         {
@@ -248,7 +238,6 @@ public class Game : MonoBehaviour
             }
         }
 
-        var gatesRoot = gate1.transform.parent;
         if (gatesRoot != null)
         {
             gatesRoot.position = new Vector3(target.x, gatesRoot.position.y, target.z);

@@ -8,7 +8,7 @@ using UnityEngine;
 public class GateGroundAlignmentTests
 {
     [Test]
-    public void AlignGatesToHeadset_MovesGateRootInFrontOfCamera()
+    public void AlignGatesToArea_UsesTableYawInsteadOfHeadsetYaw()
     {
         var gameType = AppDomain.CurrentDomain.GetAssemblies()
             .SelectMany(assembly => assembly.GetTypes())
@@ -17,26 +17,44 @@ public class GateGroundAlignmentTests
         car.AddComponent<AudioSource>();
         var game = car.AddComponent(gameType);
         var gatesRoot = new GameObject("Gates");
-        gatesRoot.transform.position = new Vector3(0f, 0f, 1.5f);
-        var gate = new GameObject("Gate1");
-        gate.transform.SetParent(gatesRoot.transform);
+        var positions = new[]
+        {
+            new Vector3(-1f, 0f, -2f), new Vector3(1f, 0f, -2f),
+            new Vector3(1f, 0f, 2f), new Vector3(-1f, 0f, 2f)
+        };
         var serialized = new SerializedObject(game);
-        serialized.FindProperty("gate1").objectReferenceValue = gate;
+        for (var i = 0; i < positions.Length; i++)
+        {
+            var gate = new GameObject($"Gate{i + 1}");
+            gate.transform.SetParent(gatesRoot.transform);
+            gate.transform.localPosition = positions[i];
+            serialized.FindProperty($"gate{i + 1}").objectReferenceValue = gate;
+        }
         var cameraObject = new GameObject("Headset");
         cameraObject.tag = "MainCamera";
         cameraObject.AddComponent<Camera>();
         cameraObject.transform.SetPositionAndRotation(
-            new Vector3(1f, 1.6f, 2f), Quaternion.Euler(0f, 90f, 0f));
+            new Vector3(-3f, 1.6f, 1f), Quaternion.Euler(0f, 123f, 0f));
+        Assert.IsTrue(PicoFloorArea.TryCreateRectangle(
+            new Vector3(4f, 0.75f, 6f), new Vector2(12f, 8f), 37f, out var rectangle));
+        var area = new PicoFloorArea(rectangle.Vertices, useHighestVertexHeight: true,
+            surfaceRotation: Quaternion.Euler(15f, 37f, -10f));
         serialized.ApplyModifiedProperties();
-        Assert.IsNotNull(Camera.main);
-        Assert.AreEqual(gate, gameType.GetField("gate1").GetValue(game));
 
-        var method = gameType.GetMethod("AlignGatesToHeadset", BindingFlags.Instance | BindingFlags.NonPublic);
-        method.Invoke(game, null);
+        var method = gameType.GetMethod("AlignGatesToArea", BindingFlags.Instance | BindingFlags.NonPublic);
+        method.Invoke(game, new object[] { area });
 
-        Assert.Less(Vector3.Distance(new Vector3(2.5f, 0f, 2f), gatesRoot.transform.position), 0.0001f);
-        Assert.Less(Quaternion.Angle(Quaternion.Euler(0f, 90f, 0f), gatesRoot.transform.rotation), 0.01f);
-        Assert.AreEqual(gatesRoot.transform, gate.transform.parent);
+        var tableRotation = Quaternion.Euler(0f, 37f, 0f);
+        var tableCenter = new Vector3(4f, 0.82f, 6f);
+        Assert.Less(Quaternion.Angle(tableRotation, gatesRoot.transform.rotation), 0.01f);
+        Assert.Less(Vector3.Distance(new Vector3(4f, 0f, 6f), gatesRoot.transform.position), 0.0001f);
+        for (var i = 0; i < positions.Length; i++)
+        {
+            var gate = (GameObject)serialized.FindProperty($"gate{i + 1}").objectReferenceValue;
+            var expectedPosition = tableCenter + tableRotation * positions[i];
+            Assert.Less(Vector3.Distance(expectedPosition, gate.transform.position), 0.0001f);
+            Assert.Less(Quaternion.Angle(tableRotation, gate.transform.rotation), 0.01f);
+        }
         UnityEngine.Object.DestroyImmediate(cameraObject);
         UnityEngine.Object.DestroyImmediate(gatesRoot);
         UnityEngine.Object.DestroyImmediate(car);
