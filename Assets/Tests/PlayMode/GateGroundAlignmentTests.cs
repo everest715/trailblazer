@@ -8,7 +8,7 @@ using UnityEngine;
 public class GateGroundAlignmentTests
 {
     [Test]
-    public void AlignGatesToArea_UsesTableYawInsteadOfHeadsetYaw()
+    public void AlignGatesToArea_RunsTrackAlongTableLongSide()
     {
         var gameType = AppDomain.CurrentDomain.GetAssemblies()
             .SelectMany(assembly => assembly.GetTypes())
@@ -44,7 +44,9 @@ public class GateGroundAlignmentTests
         var method = gameType.GetMethod("AlignGatesToArea", BindingFlags.Instance | BindingFlags.NonPublic);
         method.Invoke(game, new object[] { area });
 
-        var tableRotation = Quaternion.Euler(0f, 37f, 0f);
+        // Table is 12 x 8 rotated 37 degrees: the track must follow the 12m side (yaw 127),
+        // not the surface rotation yaw (37).
+        var tableRotation = Quaternion.Euler(0f, 127f, 0f);
         var tableCenter = new Vector3(4f, 0.82f, 6f);
         Assert.Less(Quaternion.Angle(tableRotation, gatesRoot.transform.rotation), 0.01f);
         Assert.Less(Vector3.Distance(new Vector3(4f, 0f, 6f), gatesRoot.transform.position), 0.0001f);
