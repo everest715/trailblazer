@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using ByteDance.PICO.XR;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
@@ -35,9 +34,6 @@ public static class PicoSignedBuild
         File.Delete(ResultPath);
         try
         {
-            PXR_ProjectSetting.GetProjectConfig().handTracking = true;
-            PXR_ProjectSetting.GetProjectConfig().handTrackingSupportType = HandTrackingSupport.HandsOnly;
-            PXR_ProjectSetting.SaveAssets();
             var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".pico-keystore/trailblazer/credentials.json");
             var credentials = JsonUtility.FromJson<Credentials>(File.ReadAllText(path));
             PlayerSettings.Android.keystoreName = credentials.keystorePath;

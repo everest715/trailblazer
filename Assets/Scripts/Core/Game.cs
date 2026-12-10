@@ -110,16 +110,73 @@ public class Game : MonoBehaviour
         await AlignGatesToGround();
     }
 
-    private static Quaternion GetTableAlignmentRotation(PicoFloorArea area, Quaternion fallback)
+    private static Vector3 HeadsetPosition()
     {
-        var forward = area.SurfaceRotation * Vector3.forward;
-        forward.y = 0f;
-        if (forward.sqrMagnitude < 0.001f)
+        var camera = Camera.main;
+        return camera != null ? camera.transform.position : Vector3.zero;
+    }
+
+    // Derives the table frame from the detected surface quad itself. The anchor rotation that
+    // comes back from scene capture is not guaranteed to follow the table's long side, so the
+    // longest edge is used instead.
+    private static bool TryGetSurfaceFrame(PicoFloorArea area, out Vector3 center, out Vector3 longAxis,
+        out float halfLong, out float halfShort)
+    {
+        center = Vector3.zero;
+        longAxis = Vector3.forward;
+        halfLong = 0f;
+        halfShort = 0f;
+        var vertices = area.Vertices;
+        if (vertices == null || vertices.Length < 3)
         {
-            return fallback;
+            return false;
         }
 
-        return Quaternion.LookRotation(forward.normalized, Vector3.up);
+        var longestEdge = Vector3.zero;
+        var longestLength = 0f;
+        var sum = Vector3.zero;
+        for (var i = 0; i < vertices.Length; i++)
+        {
+            sum += vertices[i];
+            var edge = vertices[(i + 1) % vertices.Length] - vertices[i];
+            edge.y = 0f;
+            if (edge.magnitude > longestLength)
+            {
+                longestLength = edge.magnitude;
+                longestEdge = edge;
+            }
+        }
+
+        if (longestLength < 0.001f)
+        {
+            return false;
+        }
+
+        longAxis = longestEdge / longestLength;
+        var shortAxis = Vector3.Cross(Vector3.up, longAxis);
+        center = sum / vertices.Length;
+
+        var minAlong = float.MaxValue;
+        var maxAlong = float.MinValue;
+        var minShort = float.MaxValue;
+        var maxShort = float.MinValue;
+        foreach (var vertex in vertices)
+        {
+            var offset = vertex - center;
+            offset.y = 0f;
+            var along = Vector3.Dot(offset, longAxis);
+            var across = Vector3.Dot(offset, shortAxis);
+            minAlong = Mathf.Min(minAlong, along);
+            maxAlong = Mathf.Max(maxAlong, along);
+            minShort = Mathf.Min(minShort, across);
+            maxShort = Mathf.Max(maxShort, across);
+        }
+
+        halfLong = (maxAlong - minAlong) * 0.5f;
+        halfShort = (maxShort - minShort) * 0.5f;
+        center += longAxis * ((maxAlong + minAlong) * 0.5f) + shortAxis * ((maxShort + minShort) * 0.5f);
+        center.y = area.SurfaceHeight;
+        return halfLong > 0.001f && halfShort > 0.001f;
     }
 
     private async System.Threading.Tasks.Task AlignGatesToGround()
@@ -175,15 +232,19 @@ public class Game : MonoBehaviour
         }
 
         groundHeight = area.SurfaceHeight + gateHeightOffset;
-        var target = area.PlanarBounds.center;
-        target.y = groundHeight;
-        if (!area.ContainsXZ(target))
+        if (!TryGetSurfaceFrame(area, out var surfaceCenter, out var surfaceLongAxis,
+                out var halfLong, out var halfShort))
         {
-            if (!area.TryGetRandomPoint(out target))
-            {
-                return;
-            }
+            return;
         }
+
+        var target = surfaceCenter;
+        target.y = groundHeight;
+        if (!area.ContainsXZ(target) && !area.TryGetRandomPoint(out target))
+        {
+            return;
+        }
+        target.y = groundHeight;
 
         var formation = new List<GameObject>(gates);
         if (flag != null)
@@ -192,34 +253,72 @@ public class Game : MonoBehaviour
         }
 
         var gatesRoot = gate1.transform.parent;
-        if (gatesRoot != null)
+        var rootScale = gatesRoot != null ? gatesRoot.lossyScale : Vector3.one;
+
+        var designPositions = new Vector3[formation.Count];
+        var designBounds = new Bounds(Vector3.zero, Vector3.zero);
+        for (var i = 0; i < formation.Count; i++)
         {
-            gatesRoot.rotation = GetTableAlignmentRotation(area, gatesRoot.rotation);
+            var design = gatesRoot != null
+                ? gatesRoot.InverseTransformPoint(formation[i].transform.position)
+                : formation[i].transform.position;
+            designPositions[i] = new Vector3(design.x, 0f, design.z);
+            if (i == 0)
+            {
+                designBounds = new Bounds(designPositions[0], Vector3.zero);
+            }
+            else
+            {
+                designBounds.Encapsulate(designPositions[i]);
+            }
         }
 
-        var currentBounds = new Bounds(formation[0].transform.position, Vector3.zero);
-        foreach (var item in formation)
+        var designLongAxis = designBounds.size.z >= designBounds.size.x ? Vector3.forward : Vector3.right;
+        var toHeadset = HeadsetPosition() - surfaceCenter;
+        toHeadset.y = 0f;
+        var trackAxis = Vector3.Dot(toHeadset, surfaceLongAxis) > 0f ? -surfaceLongAxis : surfaceLongAxis;
+        var alignmentRotation = Quaternion.LookRotation(trackAxis, Vector3.up)
+            * Quaternion.FromToRotation(designLongAxis, Vector3.forward);
+        var trackShortAxis = Vector3.Cross(Vector3.up, trackAxis);
+
+        var offsets = new Vector3[formation.Count];
+        var minAlong = float.MaxValue;
+        var maxAlong = float.MinValue;
+        var minShort = float.MaxValue;
+        var maxShort = float.MinValue;
+        for (var i = 0; i < formation.Count; i++)
         {
-            currentBounds.Encapsulate(item.transform.position);
+            var designOffset = designPositions[i] - designBounds.center;
+            designOffset.y = 0f;
+            offsets[i] = alignmentRotation * Vector3.Scale(designOffset, rootScale);
+            var along = Vector3.Dot(offsets[i], trackAxis);
+            var across = Vector3.Dot(offsets[i], trackShortAxis);
+            minAlong = Mathf.Min(minAlong, along);
+            maxAlong = Mathf.Max(maxAlong, along);
+            minShort = Mathf.Min(minShort, across);
+            maxShort = Mathf.Max(maxShort, across);
         }
 
         var scale = 1f;
-        if (currentBounds.size.x > 0.001f)
+        var alongSpan = maxAlong - minAlong;
+        var shortSpan = maxShort - minShort;
+        if (alongSpan > 0.001f)
         {
-            scale = Mathf.Min(scale, area.PlanarBounds.size.x * 0.9f / currentBounds.size.x);
+            scale = Mathf.Min(scale, halfLong * 2f * 0.9f / alongSpan);
         }
-        if (currentBounds.size.z > 0.001f)
+        if (shortSpan > 0.001f)
         {
-            scale = Mathf.Min(scale, area.PlanarBounds.size.z * 0.9f / currentBounds.size.z);
+            scale = Mathf.Min(scale, halfShort * 2f * 0.9f / shortSpan);
         }
 
+        var recenter = trackAxis * ((maxAlong + minAlong) * 0.5f)
+            + trackShortAxis * ((maxShort + minShort) * 0.5f);
         var fitted = new Vector3[formation.Count];
         for (var attempt = 0; attempt < 20; attempt++)
         {
             for (var i = 0; i < formation.Count; i++)
             {
-                var offset = formation[i].transform.position - currentBounds.center;
-                fitted[i] = target + offset * scale;
+                fitted[i] = target + (offsets[i] - recenter) * scale;
                 fitted[i].y = groundHeight;
             }
 
@@ -240,6 +339,7 @@ public class Game : MonoBehaviour
 
         if (gatesRoot != null)
         {
+            gatesRoot.rotation = alignmentRotation;
             gatesRoot.position = new Vector3(target.x, gatesRoot.position.y, target.z);
         }
         for (var i = 0; i < gates.Length; i++)
@@ -269,6 +369,12 @@ public class Game : MonoBehaviour
 
     private void OnSurfaceAreasUpdated(IReadOnlyList<PicoFloorArea> areas)
     {
+        // Moving the track after the run has started would teleport gates under the player.
+        if (_gameStarted)
+        {
+            return;
+        }
+
         if (areas.Count > 0)
         {
             AlignGatesToArea(areas[0]);
