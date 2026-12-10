@@ -488,11 +488,17 @@ def step_export(ctx):
                    "-projectPath", ctx.project, "-buildTarget", "Android",
                    "-executeMethod", "VibeLabExport.Run", "-logFile", logf],
                   env=env)
-    if rc == 198 or "No valid Unity Editor license found" in out:
+    # -logFile <path> 时 Unity 把日志写文件而不是 stdout，判定必须读日志文件
+    try:
+        unity_log = logf.read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        unity_log = ""
+    proc_out = out + "\n" + unity_log
+    if rc == 198 or "No valid Unity Editor license found" in proc_out:
         die("export", "Unity 许可证无效（退出码 %d），请在 Unity Hub 重新登录" % rc)
-    if rc != 0 or "VibeLabExport result=Succeeded" not in out:
-        tail = "\n".join([l for l in out.splitlines() if "error CS" in l or "Build failed" in l][:20])
-        die("export", "导出失败（退出码 %d）" % rc, tail or out[-3000:])
+    if rc != 0 or "VibeLabExport result=Succeeded" not in proc_out:
+        tail = "\n".join([l for l in proc_out.splitlines() if "error CS" in l or "Build failed" in l][:20])
+        die("export", "导出失败（退出码 %d）" % rc, tail or proc_out[-3000:])
 
     # 基线复核
     after = {}
